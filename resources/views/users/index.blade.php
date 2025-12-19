@@ -12,15 +12,44 @@
         <ul class="list-group">
             @foreach($users as $user)
                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>
+                    <div>
                         {{ $user->name }}
                         @if($user->is_admin)
                             <span class="badge bg-primary ms-2">Администратор</span>
                         @endif
-                    </span>
-                    <a href="{{ route('users.albums', $user) }}" class="btn btn-sm btn-outline-secondary">
-                        Альбомы
-                    </a>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="{{ route('users.albums', $user) }}"
+                           class="btn btn-sm btn-outline-secondary">
+                            Альбомы
+                        </a>
+
+                        @if($currentUser->id !== $user->id)
+                            @php
+                                $isFriend = $currentUser->friends->contains($user->id);
+                            @endphp
+
+                            @if($isFriend)
+                                <form method="POST"
+                                      action="{{ route('friends.destroy', $user) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        Удалить из друзей
+                                    </button>
+                                </form>
+                            @else
+                                <form method="POST"
+                                      action="{{ route('friends.store', $user) }}">
+                                    @csrf
+                                    <button class="btn btn-sm btn-outline-success">
+                                        Добавить в друзья
+                                    </button>
+                                </form>
+                            @endif
+                        @endif
+                    </div>
                 </li>
             @endforeach
         </ul>

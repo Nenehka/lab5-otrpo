@@ -13,15 +13,24 @@ class AlbumController extends Controller
     {
         $user = auth()->user();
 
-        // Альбомы только текущего пользователя, без удалённых
-        $albums = $user->albums()->latest()->get();
+        // Альбомы только текущего пользователя, новые в конце списка
+        $albums = $user->albums()
+            ->orderBy('created_at', 'asc') // или ->oldest()
+            ->get();
 
         return view('albums.index', compact('albums', 'user'));
     }
 
     public function show(Album $album)
     {
-        return view('albums.show', compact('album'));
+        $album->load(['comments.user']);
+
+        $currentUser = auth()->user();
+        if ($currentUser) {
+            $currentUser->loadMissing('friends');
+        }
+
+        return view('albums.show', compact('album', 'currentUser'));
     }
 
     public function create()
@@ -90,8 +99,9 @@ class AlbumController extends Controller
     public function usersList()
     {
         $users = User::orderBy('name')->get();
+        $currentUser = auth()->user()->load('friends');
 
-        return view('users.index', compact('users'));
+        return view('users.index', compact('users', 'currentUser'));
     }
 
     public function userAlbums(User $user)
@@ -128,15 +138,24 @@ class AlbumController extends Controller
         return back()->with('success', 'Альбом удалён безвозвратно.');
     }
 
-    // protected function validateAlbum(Request $request): array
-    // {
-    //     return $request->validate([
-    //         'title'        => ['required', 'string', 'max:255'],
-    //         'description'  => ['required', 'string'],
-    //         'release_date' => ['required', 'date_format:d.m.Y'],
-    //         'image'        => ['required', 'image', 'max:2048'],
-    //     ]);
-    // }
+    public function feed()
+    {
+        $user = auth()->user()->loadMissing('friends');
+
+        // id всех друзей
+        $friendIds = $user->friends->pluck('id');
+
+        if ($friendIds->isEmpty()) {
+            $albums = collect();
+        } else {
+            $albums = Album::whereIn('user_id', $friendIds)
+                ->latest()                 // по created_at DESC
+                ->with('user')
+                ->get();
+        }
+
+        return view('albums.feed', compact('albums', 'user'));
+    }
 
     protected function validateAlbum(Request $request, bool $isUpdate = false): array
     {

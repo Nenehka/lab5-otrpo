@@ -8,11 +8,8 @@
     </div>
 
     <div class="container-fluid container-xxl my-5">
-
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="title-text mb-0">Альбомы группы</h2>
-
-            <div class="d-flex gap-2">
+        <div class="d-flex flex-wrap align-items-center mb-3">
+            <div class="d-flex gap-2 ms-auto">
                 <a href="{{ route('users.index') }}" class="btn btn-outline-light">
                     Список пользователей
                 </a>
@@ -62,7 +59,7 @@
                             {{-- Кнопка модалки --}}
                             <button class="btn btn-btn btn-detail mb-2 w-100"
                                     data-index="{{ $index }}">
-                                Подробнее (модалка)
+                                Подробнее
                             </button>
 
                             {{-- Детальная страница доступна всем авторизованным --}}

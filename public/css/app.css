@@ -13163,7 +13163,7 @@ html, body {
   background-color: rgb(1.3333333333, 6.4761904762, 10.6666666667);
 }
 
-.cards-row [class*=col]:nth-child(1) > .card {
+.cards-row [class*=col]:nth-child(5n+1) > .card {
   background: linear-gradient(180deg, rgba(150, 57, 70, 0.5), rgba(150, 57, 70, 0.12));
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(2, 6, 23, 0.06);
@@ -13174,7 +13174,7 @@ html, body {
   position: relative;
 }
 
-.cards-row [class*=col]:nth-child(2) > .card {
+.cards-row [class*=col]:nth-child(5n+2) > .card {
   background: linear-gradient(180deg, rgba(156, 135, 143, 0.5), rgba(156, 135, 143, 0.12));
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(2, 6, 23, 0.06);
@@ -13185,7 +13185,7 @@ html, body {
   position: relative;
 }
 
-.cards-row [class*=col]:nth-child(3) > .card {
+.cards-row [class*=col]:nth-child(5n+3) > .card {
   background: linear-gradient(180deg, rgba(215, 86, 26, 0.5), rgba(215, 86, 26, 0.12));
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(2, 6, 23, 0.06);
@@ -13196,7 +13196,7 @@ html, body {
   position: relative;
 }
 
-.cards-row [class*=col]:nth-child(4) > .card {
+.cards-row [class*=col]:nth-child(5n+4) > .card {
   background: linear-gradient(180deg, rgba(7, 34, 56, 0.5), rgba(7, 34, 56, 0.12));
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(2, 6, 23, 0.06);
@@ -13207,7 +13207,7 @@ html, body {
   position: relative;
 }
 
-.cards-row [class*=col]:nth-child(5) > .card {
+.cards-row [class*=col]:nth-child(5n+5) > .card {
   background: linear-gradient(180deg, rgba(171, 148, 127, 0.5), rgba(171, 148, 127, 0.12));
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(2, 6, 23, 0.06);
@@ -13402,4 +13402,9 @@ html, body {
 }
 .cards-row [class*=col] > .card .card-body p {
   font-size: 1.05rem !important;
+}
+
+.comment-friend {
+  background-color: rgba(13, 110, 253, 0.08);
+  border-left: 3px solid #d7561a;
 }

@@ -8,6 +8,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Models\Album;
+use App\Models\Comment;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -57,5 +59,30 @@ class User extends Authenticatable
     public function getRouteKeyName(): string
     {
         return 'name';   // будет искать пользователя по полю name
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    // Кого я добавил в друзья
+    public function friends(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'friends_users', 'user_id', 'friend_id')
+                    ->withTimestamps();
+    }
+
+    // Кто добавил меня в друзья
+    public function followers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'friends_users', 'friend_id', 'user_id')
+                    ->withTimestamps();
+    }
+
+    // Удобный метод-помощник
+    public function isFriendsWith(User $user): bool
+    {
+        return $this->friends->contains($user->id);
     }
 }

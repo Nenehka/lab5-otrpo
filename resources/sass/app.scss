@@ -290,9 +290,12 @@ html, body {
   }
 }
 
-// АВТОМАТИЧЕСКИЕ ЦВЕТА КАРТОЧЕК
-@for $i from 1 through length($card-colors) {
-  .cards-row [class*="col"]:nth-child(#{$i}) > .card {
+// АВТОМАТИЧЕСКИЕ ЦВЕТА КАРТОЧЕК (по кругу)
+$card-colors-count: length($card-colors);
+
+@for $i from 1 through $card-colors-count {
+  // 5n+1, 5n+2 ... в общем случае: Nn + i
+  .cards-row [class*="col"]:nth-child(#{$card-colors-count}n + #{$i}) > .card {
     @include card-styles(nth($card-colors, $i));
   }
 }
@@ -500,4 +503,10 @@ html, body {
   .card-body p {
     font-size: 1.05rem !important; // крупнее текст
   }
+}
+
+// Подсветка комментариев от друзей
+.comment-friend {
+  background-color: rgba(13, 110, 253, 0.08); // мягкий синий фон
+  border-left: 3px solid #d7561a;
 }
